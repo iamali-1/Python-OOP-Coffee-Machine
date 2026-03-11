@@ -41,8 +41,17 @@ class CoffeeTypes:
     cappuccino = {"coffee": 8, "milk": 120, "water": 30, "sugar": 8}
 
 
-class CustomCoffee:
+class CustomCoffee(Inventory):
     def __init__(self):
+        super().__init__()
+
+        print("\nCurrently Available Ingredients:")
+        print(f"Coffee: {self.coffee}g. 1 Serving Limit: 20g")
+        print(f"Milk: {self.milk}ml. 1 Serving Limit: 300ml")
+        print(f"Water: {self.water}ml. 1 Serving Limit: 300ml")
+        print(f"Sugar: {self.sugar}g. 1 Serving Limit: 25")
+
+
         while True:
             self.coffee = int(input("How many grams of Coffee? "))
             self.milk = int(input("How many ml Milk? "))
@@ -75,7 +84,7 @@ class CustomCoffee:
             print("Too much water for one serving. Choose a lesser value")
             self.valid = False
 
-        if self.sugar > 30:
+        if self.sugar > 25:
             print("Too much sugar for one serving. Choose a lesser value")
             self.valid = False
 
